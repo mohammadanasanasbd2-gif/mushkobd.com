@@ -1,0 +1,1 @@
+{ "name": "mushko-bd", "version": "1.0.0", "description": "Mushko BD — mushroom agro farm e-commerce & learning platform", "scripts": { "start": "node server/index.js", "test": "node tests/notifications.test.js" }, "engines": { "node": ">=18" }, "license": "UNLICENSED" }
