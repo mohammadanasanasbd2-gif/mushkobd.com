@@ -50,6 +50,8 @@ MB.router = {
     else if (f.id === 'addrForm') { ev.preventDefault(); if (v('aa').length < 5) return; await saveProfile({ addresses: [...(S.customer.addresses || []), { label: v('al'), address: v('aa'), district: v('ad'), area: v('ar') }] }); }
     else if (f.id === 'reviewForm') { ev.preventDefault(); const r = await MB.api.req('POST', 'api/reviews', { productId: v('rvp'), rating: v('rvr'), text: v('rvt') }, 'customer'); $('#rvform').innerHTML = `<div class="${r.ok ? 'ok' : 'warn'}" style="margin-top:12px">${r.ok ? MB.t('rev.thanks') : MB.esc(r.data.error || MB.t('err.gen'))}</div>`; }
   });
+  // মোবাইলে স্ক্রল করার সময় মাসকট লুকায় (পণ্যের বাটন ঢাকে না), থামলে ফিরে আসে
+  let st; addEventListener('scroll', () => { const w = $('#mw'); if (!w) return; w.classList.add('away'); clearTimeout(st); st = setTimeout(() => w.classList.remove('away'), 700); }, { passive: true });
   // ---- product image zoom (hover) ----
   document.addEventListener('mousemove', ev => { const z = ev.target.closest('#zoom'); if (z) { const r = z.getBoundingClientRect(); z.style.setProperty('--ox', ((ev.clientX - r.left) / r.width * 100) + '%'); z.style.setProperty('--oy', ((ev.clientY - r.top) / r.height * 100) + '%'); } });
   async function saveProfile(b) { const r = await MB.api.req('PUT', 'api/me', b, 'customer'); if (r.ok) { S.customer = r.data; MB.toast(MB.t('acc.saved')); } R(); }
