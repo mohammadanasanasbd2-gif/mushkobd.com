@@ -20,6 +20,8 @@ MB.router = {
   const S = MB.state, R = () => MB.router.render(), $ = MB.$;
   // ---- clicks ----
   document.addEventListener('click', async ev => {
+    // পণ্যের কার্ডের যেকোনো ফাঁকা জায়গায় চাপলেও বিস্তারিত পেজে যায় (বাটন/লিংকে চাপলে সেগুলোর নিজের কাজ হয়)
+    const card = ev.target.closest('.card[data-href]'); if (card && !ev.target.closest('button,a,input,select,textarea,label')) { location.hash = card.dataset.href; return; }
     const c = ev.target.closest('button,a'); if (!c) return; const d = c.dataset;
     if (d.add) { MB.cart.add(d.add, d.qtyfrom ? S.qty : 1); MB.toast(MB.t('prod.added')); }
     else if (d.buy) MB.cart.buyNow(d.buy, S.qty);
