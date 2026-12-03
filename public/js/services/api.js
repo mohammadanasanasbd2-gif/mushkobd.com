@@ -25,9 +25,9 @@ MB.orderService = {
     if (MB.state.backend) return MB.api.req('POST', 'api/orders', { customer, items: MB.cart.lines().map(l => ({ id: l.p.id, qty: l.qty })), lang: MB.state.lang }, 'customer');
     return this.createViaWeb3Forms(customer);
   },
-  async createViaWeb3Forms(customer) {
-    const O = MB.orders, cur = MB.brand.currency;
-    if (!O.web3formsKey) return { ok: false, data: { error: MB.t('co.notAvailable') } };            // কী না থাকলে ভুয়া সফলতা দেখাই না
+     async createViaWeb3Forms(customer) {
+    const O = MB.orders || {}, cur = MB.brand.currency;
+    if (!O.web3formsKey) return { ok: false, data: { error: MB.t('co.notAvailable') } };
     const lines = MB.cart.lines(); if (!lines.length) return { ok: false, data: { error: MB.t('co.vCart') } };
     const rnd = Array.from(crypto.getRandomValues(new Uint8Array(2)), b => b.toString(16).padStart(2, '0')).join('').toUpperCase(), d = new Date();
     const id = `MB-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${rnd}`;
