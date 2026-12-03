@@ -5,7 +5,7 @@
  * Node সার্ভার (server/) চালু থাকলে অর্ডার সেখানেই সেভ হয়, এই সেটিং লাগে না। */
 window.MB = window.MB || {};
 MB.orders = {
-  web3formsKey: '',                                   // এখানে আপনার Web3Forms Access Key বসান
+  web3formsKey: 'e77a194a-7788-42f1-90a8-c7b09a183ffc',                                   // এখানে আপনার Web3Forms Access Key বসান
   endpoint: 'https://api.web3forms.com/submit',
   subject: 'New Mushko BD order'                      // ইমেইলের বিষয়ের শুরু
 };
