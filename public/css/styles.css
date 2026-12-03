@@ -124,3 +124,5 @@ section.s{padding:32px 0}.card .bd{padding:10px}.card .ac{flex-direction:column}
 @media(max-height:520px) and (orientation:landscape){
   header{position:static}.hero{min-height:320px}.hero-tx{padding:28px 0}.bn a{padding:4px 0}#mm{width:38px;height:38px}
 }
+
+.card[data-href]{cursor:pointer}
